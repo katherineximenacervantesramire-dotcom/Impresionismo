@@ -1,0 +1,1743 @@
+/* =========================================================
+   IMPRESIONISMO
+   LANDING PAGE - STYLES
+========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES
+========================================================= */
+
+:root {
+    --crema: #f4eee3;
+    --crema-claro: #faf7f0;
+    --beige: #e5d8c4;
+    --beige-oscuro: #c9b79d;
+
+    --verde: #718477;
+    --verde-oscuro: #52675d;
+
+    --azul: #718a91;
+    --rosa: #b98f86;
+    --amarillo: #c9a56a;
+
+    --cafe: #3a3028;
+    --cafe-claro: #6c5c4d;
+
+    --blanco: #ffffff;
+    --negro: #24211d;
+
+    --sombra: 0 15px 40px rgba(50, 40, 30, 0.12);
+
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Poppins", Arial, sans-serif;
+
+    --transicion: 0.4s ease;
+}
+
+
+/* =========================================================
+   2. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--crema);
+    color: var(--cafe);
+    overflow-x: hidden;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   3. HEADER / NAVBAR
+========================================================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: rgba(250, 247, 240, 0.94);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid rgba(58, 48, 40, 0.08);
+}
+
+.navbar {
+    width: min(1400px, 92%);
+    min-height: 70px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+}
+
+
+/* Pincel decorativo */
+
+.logo-pincel {
+    width: 27px;
+    height: 9px;
+
+    background: var(--amarillo);
+
+    transform: rotate(-25deg);
+
+    border-radius: 60% 20% 60% 20%;
+
+    position: relative;
+}
+
+.logo-pincel::after {
+    content: "";
+    position: absolute;
+
+    width: 12px;
+    height: 4px;
+
+    right: -8px;
+    top: 2px;
+
+    background: var(--verde);
+
+    border-radius: 50%;
+}
+
+
+/* MENU */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    list-style: none;
+}
+
+.nav-menu a {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    color: var(--cafe-claro);
+
+    transition: var(--transicion);
+
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--cafe);
+
+    transition: var(--transicion);
+}
+
+.nav-menu a:hover {
+    color: var(--negro);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+
+/* BOTÓN MENÚ MÓVIL */
+
+.menu-toggle {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    font-size: 28px;
+    color: var(--cafe);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   4. HERO
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(39, 51, 45, 0.78),
+            rgba(65, 76, 66, 0.35),
+            rgba(50, 50, 40, 0.12)
+        ),
+        url("../img/obras/monet-01.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Textura impresionista */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    opacity: 0.22;
+
+    background-image:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255,255,255,.35) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 70% 60%,
+            rgba(255,255,255,.2) 0 3px,
+            transparent 4px
+        );
+
+    background-size: 70px 70px, 110px 110px;
+
+    pointer-events: none;
+}
+
+
+/* Oscurecimiento */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(25, 28, 24, 0.65),
+            transparent 75%
+        );
+}
+
+
+/* CONTENIDO */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(1400px, 92%);
+
+    margin: auto;
+
+    color: var(--blanco);
+
+    padding-top: 80px;
+}
+
+.eyebrow {
+    font-size: 12px;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 20px;
+
+    opacity: 0.9;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+
+    font-size: clamp(70px, 9vw, 150px);
+
+    font-weight: 500;
+
+    line-height: 0.8;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 35px;
+}
+
+.hero-subtitle {
+    font-family: var(--serif);
+
+    font-size: clamp(28px, 3vw, 45px);
+
+    font-style: italic;
+
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 530px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    font-weight: 300;
+
+    margin-bottom: 35px;
+}
+
+
+/* BOTÓN */
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 18px;
+
+    padding: 14px 25px;
+
+    border: 1px solid rgba(255,255,255,.75);
+
+    color: white;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    transition: var(--transicion);
+}
+
+.btn span {
+    font-size: 18px;
+}
+
+.btn:hover {
+    background: white;
+    color: var(--cafe);
+
+    transform: translateY(-3px);
+}
+
+
+/* FECHA */
+
+.hero-date {
+    position: absolute;
+
+    right: 5%;
+    bottom: 40px;
+
+    z-index: 2;
+
+    color: white;
+
+    font-family: var(--serif);
+
+    font-size: 30px;
+
+    letter-spacing: 5px;
+}
+
+
+/* =========================================================
+   5. SECCIONES GENERALES
+========================================================= */
+
+.section {
+    width: min(1400px, 90%);
+
+    margin: auto;
+
+    padding: 120px 0;
+}
+
+.section-number {
+    color: var(--rosa);
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 7px;
+}
+
+.section-label {
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    color: var(--cafe-claro);
+
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-family: var(--serif);
+
+    font-weight: 500;
+
+    font-size: clamp(45px, 5vw, 75px);
+
+    line-height: 0.95;
+}
+
+h2 em {
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   6. MOVIMIENTO
+========================================================= */
+
+.movement-section {
+    position: relative;
+}
+
+.movement-grid {
+    display: grid;
+
+    grid-template-columns: 0.85fr 1.15fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+.movement-text p {
+    max-width: 570px;
+
+    margin-top: 25px;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    color: var(--cafe-claro);
+}
+
+
+/* IMAGEN */
+
+.movement-image {
+    min-height: 470px;
+
+    position: relative;
+
+    background:
+        url("../img/obras/monet-02.jpg")
+        center / cover;
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+}
+
+.movement-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 50%,
+            rgba(30,30,25,.7)
+        );
+}
+
+.paint-effect {
+    position: absolute;
+
+    width: 180px;
+    height: 70px;
+
+    left: -30px;
+    top: 30px;
+
+    background: var(--rosa);
+
+    opacity: 0.7;
+
+    transform: rotate(-15deg);
+
+    filter: blur(1px);
+
+    border-radius: 50%;
+}
+
+.image-caption {
+    position: absolute;
+
+    left: 35px;
+    bottom: 30px;
+
+    z-index: 2;
+
+    color: white;
+}
+
+.image-caption span {
+    display: block;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.image-caption strong {
+    font-family: var(--serif);
+
+    font-size: 27px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   7. CARACTERÍSTICAS
+========================================================= */
+
+.characteristics-section {
+    width: 100%;
+
+    max-width: none;
+
+    padding-left: 5%;
+    padding-right: 5%;
+
+    background: var(--beige);
+}
+
+.characteristics-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 50px;
+
+    margin-bottom: 70px;
+}
+
+.characteristics-header p {
+    max-width: 400px;
+
+    align-self: flex-end;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--cafe-claro);
+}
+
+.characteristics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    border-top: 1px solid rgba(58,48,40,.15);
+}
+
+.characteristic-card {
+    padding: 35px;
+
+    border-right: 1px solid rgba(58,48,40,.15);
+
+    min-height: 230px;
+
+    transition: var(--transicion);
+}
+
+.characteristic-card:nth-child(3n) {
+    border-right: none;
+}
+
+.characteristic-card:nth-child(n+4) {
+    border-top: 1px solid rgba(58,48,40,.15);
+}
+
+.characteristic-card:hover {
+    background: rgba(255,255,255,.3);
+
+    transform: translateY(-5px);
+}
+
+.characteristic-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    font-size: 23px;
+
+    background: var(--amarillo);
+
+    color: white;
+}
+
+.characteristic-card:nth-child(2) .characteristic-icon {
+    background: var(--rosa);
+}
+
+.characteristic-card:nth-child(3) .characteristic-icon {
+    background: var(--azul);
+}
+
+.characteristic-card:nth-child(4) .characteristic-icon {
+    background: var(--verde);
+}
+
+.characteristic-card:nth-child(5) .characteristic-icon {
+    background: #899d72;
+}
+
+.characteristic-card:nth-child(6) .characteristic-icon {
+    background: var(--amarillo);
+}
+
+.characteristic-card h3 {
+    font-family: var(--serif);
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+.characteristic-card p {
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: var(--cafe-claro);
+}
+
+
+/* =========================================================
+   8. ARTISTAS
+========================================================= */
+
+.artists-section {
+    padding-bottom: 80px;
+}
+
+.artists-intro {
+    display: grid;
+
+    grid-template-columns: 1fr 0.6fr;
+
+    gap: 80px;
+
+    margin-bottom: 80px;
+}
+
+.artists-intro p {
+    align-self: end;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--cafe-claro);
+}
+
+
+/* ARTISTA */
+
+.artist-card {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 500px;
+
+    margin-bottom: 50px;
+
+    background: var(--crema-claro);
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+}
+
+.artist-card.reverse {
+    direction: rtl;
+}
+
+.artist-card.reverse .artist-info {
+    direction: ltr;
+}
+
+
+/* IMAGEN ARTISTA */
+
+.artist-image {
+    position: relative;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+    background: var(--beige);
+}
+
+.artist-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+.artist-card:hover .artist-image img {
+    transform: scale(1.05);
+}
+
+
+/* INFORMACIÓN */
+
+.artist-info {
+    padding: 70px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.artist-number {
+    color: var(--rosa);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.artist-info h3 {
+    font-family: var(--serif);
+
+    font-size: clamp(42px, 4vw, 65px);
+
+    font-weight: 500;
+
+    line-height: 0.9;
+
+    margin-bottom: 12px;
+}
+
+.artist-years {
+    font-family: var(--serif);
+
+    font-size: 21px;
+
+    color: var(--cafe-claro);
+
+    margin-bottom: 30px;
+}
+
+.artist-info > p:not(.artist-years) {
+    max-width: 500px;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: var(--cafe-claro);
+
+    margin-bottom: 15px;
+}
+
+.artist-work {
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--beige-oscuro);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.artist-work strong {
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.artist-work span {
+    font-family: var(--serif);
+
+    font-size: 19px;
+
+    color: var(--verde-oscuro);
+}
+
+
+/* =========================================================
+   9. OBRAS
+========================================================= */
+
+.works-section {
+    width: 100%;
+
+    max-width: none;
+
+    padding-left: 5%;
+    padding-right: 5%;
+
+    background: var(--negro);
+
+    color: white;
+}
+
+.works-section .section-label {
+    color: #bdb5a9;
+}
+
+.works-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 50px;
+
+    margin-bottom: 50px;
+}
+
+.works-header p {
+    max-width: 430px;
+
+    align-self: flex-end;
+
+    color: #bdb5a9;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* FILTROS */
+
+.works-filters {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 45px;
+}
+
+.filter-btn {
+    padding: 10px 18px;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    background: transparent;
+
+    color: #d7d0c5;
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    transition: var(--transicion);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: white;
+
+    color: var(--negro);
+
+    border-color: white;
+}
+
+
+/* GRID OBRAS */
+
+.works-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+
+/* TARJETA OBRA */
+
+.work-card {
+    background: #302d28;
+
+    overflow: hidden;
+
+    transition: var(--transicion);
+}
+
+.work-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+}
+
+.work-image {
+    height: 260px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform .7s ease;
+}
+
+.work-card:hover .work-image img {
+    transform: scale(1.08);
+}
+
+.work-info {
+    padding: 20px;
+}
+
+.work-info h3 {
+    font-family: var(--serif);
+
+    font-size: 25px;
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    margin-bottom: 10px;
+}
+
+.work-author {
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    color: #b9b0a3;
+
+    margin-bottom: 7px;
+}
+
+.work-year {
+    color: var(--amarillo);
+
+    font-size: 11px;
+
+    margin-bottom: 12px;
+}
+
+.work-description {
+    color: #aaa39a;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   10. LÍNEA DEL TIEMPO
+========================================================= */
+
+.timeline-section {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.timeline-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 50px;
+
+    margin-bottom: 90px;
+}
+
+.timeline-header p {
+    max-width: 430px;
+
+    align-self: flex-end;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: var(--cafe-claro);
+}
+
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 20px;
+}
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 65px;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: var(--beige-oscuro);
+}
+
+.timeline-item {
+    position: relative;
+
+    padding-top: 30px;
+}
+
+.timeline-year {
+    font-family: var(--serif);
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+
+    color: var(--verde-oscuro);
+}
+
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: var(--rosa);
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-bottom: 25px;
+}
+
+.timeline-content h3 {
+    font-family: var(--serif);
+
+    font-size: 25px;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+.timeline-content p {
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    color: var(--cafe-claro);
+
+    padding-right: 20px;
+}
+
+
+/* =========================================================
+   11. INFLUENCIA
+========================================================= */
+
+.influence-section {
+    width: 100%;
+
+    max-width: none;
+
+    padding-left: 5%;
+    padding-right: 5%;
+
+    background:
+        linear-gradient(
+            rgba(225, 216, 197, .82),
+            rgba(225, 216, 197, .82)
+        ),
+        url("../img/obras/monet-03.jpg")
+        center / cover;
+}
+
+.influence-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 50px;
+
+    margin-bottom: 70px;
+}
+
+.influence-header p {
+    max-width: 430px;
+
+    align-self: flex-end;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.influence-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 1px;
+
+    background: rgba(58,48,40,.2);
+}
+
+.influence-card {
+    background: rgba(244,238,227,.9);
+
+    padding: 40px;
+
+    min-height: 230px;
+
+    transition: var(--transicion);
+}
+
+.influence-card:hover {
+    background: rgba(255,255,255,.8);
+
+    transform: translateY(-5px);
+}
+
+.influence-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: var(--verde);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+.influence-card:nth-child(2) .influence-icon {
+    background: var(--rosa);
+}
+
+.influence-card:nth-child(3) .influence-icon {
+    background: var(--amarillo);
+}
+
+.influence-card:nth-child(4) .influence-icon {
+    background: var(--azul);
+}
+
+.influence-card:nth-child(5) .influence-icon {
+    background: var(--verde-oscuro);
+}
+
+.influence-card:nth-child(6) .influence-icon {
+    background: var(--rosa);
+}
+
+.influence-card h3 {
+    font-family: var(--serif);
+
+    font-size: 29px;
+
+    margin-bottom: 10px;
+}
+
+.influence-card p {
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    color: var(--cafe-claro);
+}
+
+
+/* =========================================================
+   12. FOOTER
+========================================================= */
+
+.footer {
+    background: #211f1b;
+
+    color: white;
+
+    padding: 45px 5%;
+}
+
+.footer-logo {
+    font-family: var(--serif);
+
+    font-size: 25px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 10px;
+}
+
+.footer > p {
+    font-family: var(--serif);
+
+    font-size: 19px;
+
+    font-style: italic;
+
+    color: #bdb5aa;
+}
+
+.footer-line {
+    height: 1px;
+
+    background: rgba(255,255,255,.15);
+
+    margin: 30px 0;
+}
+
+.footer-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    color: #8f8980;
+}
+
+
+/* =========================================================
+   13. ANIMACIONES
+========================================================= */
+
+.section,
+.artist-card,
+.characteristic-card,
+.influence-card,
+.timeline-item {
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.section.visible,
+.artist-card.visible,
+.characteristic-card.visible,
+.influence-card.visible,
+.timeline-item.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   14. TABLET
+   768px - 1024px
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        background: rgba(250,247,240,.98);
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 25px 7%;
+
+        gap: 20px;
+
+        border-top: 1px solid rgba(58,48,40,.1);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 8vw, 72px);
+
+        letter-spacing: 2px;
+    }
+
+    .movement-grid {
+        gap: 40px;
+    }
+
+    .characteristics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .characteristic-card:nth-child(3n) {
+        border-right: 1px solid rgba(58,48,40,.15);
+    }
+
+    .characteristic-card:nth-child(2n) {
+        border-right: none;
+    }
+
+    .characteristic-card:nth-child(n+3) {
+        border-top: 1px solid rgba(58,48,40,.15);
+    }
+
+    .artists-intro {
+        gap: 40px;
+    }
+
+    .artist-info {
+        padding: 45px;
+    }
+
+    .artist-image {
+        min-height: 450px;
+    }
+
+    .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline {
+        grid-template-columns: repeat(3, 1fr);
+
+        row-gap: 50px;
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .influence-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   15. CELULAR
+   390px - 844px
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .section {
+        width: 90%;
+
+        padding: 80px 0;
+    }
+
+
+    /* NAVBAR */
+
+    .navbar {
+        min-height: 65px;
+    }
+
+    .logo {
+        font-size: 16px;
+
+        letter-spacing: 2px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        background: rgba(250,247,240,.98);
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 25px 7%;
+
+        gap: 20px;
+
+        border-top: 1px solid rgba(58,48,40,.1);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 100vh;
+
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding-top: 100px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 4px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 10vw, 46px);
+
+        line-height: .95;
+
+        letter-spacing: 1px;
+    }
+
+    .hero-subtitle {
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+
+        max-width: 310px;
+    }
+
+    .hero-date {
+        font-size: 20px;
+
+        right: 7%;
+
+        bottom: 25px;
+    }
+
+
+    /* MOVIMIENTO */
+
+    .movement-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .movement-image {
+        min-height: 350px;
+    }
+
+
+    /* CARACTERÍSTICAS */
+
+    .characteristics-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .characteristics-header {
+        flex-direction: column;
+
+        gap: 25px;
+
+        margin-bottom: 45px;
+    }
+
+    .characteristics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .characteristic-card,
+    .characteristic-card:nth-child(3n),
+    .characteristic-card:nth-child(2n) {
+        border-right: none;
+
+        border-top: 1px solid rgba(58,48,40,.15);
+    }
+
+    .characteristic-card:first-child {
+        border-top: none;
+    }
+
+
+    /* ARTISTAS */
+
+    .artists-intro {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .artist-card,
+    .artist-card.reverse {
+        grid-template-columns: 1fr;
+
+        direction: ltr;
+    }
+
+    .artist-image {
+        min-height: 350px;
+
+        height: 350px;
+    }
+
+    .artist-info {
+        padding: 40px 30px;
+    }
+
+    .artist-info h3 {
+        font-size: 48px;
+    }
+
+
+    /* OBRAS */
+
+    .works-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .works-header {
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+    .works-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-image {
+        height: 300px;
+    }
+
+
+    /* TIMELINE */
+
+    .timeline-header {
+        flex-direction: column;
+
+        gap: 25px;
+
+        margin-bottom: 50px;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .timeline-item {
+        padding-left: 20px;
+
+        border-left: 1px solid var(--beige-oscuro);
+    }
+
+    .timeline-dot {
+        position: absolute;
+
+        left: -6px;
+
+        top: 32px;
+    }
+
+
+    /* INFLUENCIA */
+
+    .influence-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .influence-header {
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+    .influence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .influence-card {
+        min-height: auto;
+
+        padding: 35px 25px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-bottom {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   16. CELULAR PEQUEÑO
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 14px;
+
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        font-size: 45px;
+    }
+
+    .artist-info h3 {
+        font-size: 42px;
+    }
+
+    .work-image {
+        height: 250px;
+    }
+
+}
